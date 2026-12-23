@@ -152,7 +152,7 @@
             },
             {
               "title": "What was tested",
-              "text": "Virtual machines (QEMU/KVM in the automated tests). Real hardware (NVIDIA, AMD, Intel) and Secure Boot were not tested yet; Kalango Remote was not tested between two physical computers."
+              "text": "Virtual machines (QEMU/KVM in the automated tests). Real hardware (NVIDIA, AMD, Intel) and Secure Boot were not tested yet; Kalango Remote was not tested between two physical computers. This version does not start with Secure Boot on: turn it off in the computer’s settings (UEFI) before starting from the USB stick."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Using Kalango Remote opens access to another person or machine: do it only with people you know and approve each request.",
             "d1 is a small local model that helps the person decide; it can be wrong. That is why automatic approval is off by default and limited to a few reversible actions.",
             "Kalango Remote: privacy mode, two-step verification and recording were not tested between two physical computers nor in a real (non-nested) niri session; Mosh was not tested; the lock-screen path under the cover is only covered by code, not by a test.",
-            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel)."
+            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel). This version does not start with Secure Boot on: turn it off in the computer’s settings (UEFI) before starting from the USB stick."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Tested",
-            "text": "Virtual machines (QEMU/KVM). Real hardware and Secure Boot not yet."
+            "text": "Virtual machines (QEMU/KVM). Real hardware and Secure Boot not yet. This version does not start with Secure Boot on: turn it off in the computer’s settings (UEFI) before starting from the USB stick."
           }
         ]
       },

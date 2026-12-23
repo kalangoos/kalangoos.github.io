@@ -152,7 +152,7 @@
             },
             {
               "title": "Was getestet wurde",
-              "text": "Virtuelle Maschinen (QEMU/KVM in den automatisierten Tests). Reale Hardware (NVIDIA, AMD, Intel) und Secure Boot wurden noch nicht getestet; Kalango Remote wurde nicht zwischen zwei physischen Computern getestet."
+              "text": "Virtuelle Maschinen (QEMU/KVM in den automatisierten Tests). Reale Hardware (NVIDIA, AMD, Intel) und Secure Boot wurden noch nicht getestet; Kalango Remote wurde nicht zwischen zwei physischen Computern getestet. Diese Version startet nicht mit eingeschaltetem Secure Boot: Schalten Sie es in den Einstellungen des Computers (UEFI) aus, bevor Sie vom USB-Stick starten."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Using Kalango Remote opens access to another person or machine: do it only with people you know and approve each request.",
             "d1 is a small local model that helps the person decide; it can be wrong. That is why automatic approval is off by default and limited to a few reversible actions.",
             "Kalango Remote: privacy mode, two-step verification and recording were not tested between two physical computers nor in a real (non-nested) niri session; Mosh was not tested; the lock-screen path under the cover is only covered by code, not by a test.",
-            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel)."
+            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel). Diese Version startet nicht mit eingeschaltetem Secure Boot: Schalten Sie es in den Einstellungen des Computers (UEFI) aus, bevor Sie vom USB-Stick starten."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Getestet",
-            "text": "Virtuelle Maschinen (QEMU/KVM). Reale Hardware und Secure Boot noch nicht."
+            "text": "Virtuelle Maschinen (QEMU/KVM). Reale Hardware und Secure Boot noch nicht. Diese Version startet nicht mit eingeschaltetem Secure Boot: Schalten Sie es in den Einstellungen des Computers (UEFI) aus, bevor Sie vom USB-Stick starten."
           }
         ]
       },

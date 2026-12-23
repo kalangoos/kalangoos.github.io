@@ -152,7 +152,7 @@
             },
             {
               "title": "Ce qui a été testé",
-              "text": "Machines virtuelles (QEMU/KVM dans les tests automatisés). Le matériel réel (NVIDIA, AMD, Intel) et le démarrage sécurisé n'ont pas encore été testés ; Kalango Remote n'a pas été testé entre deux ordinateurs physiques."
+              "text": "Machines virtuelles (QEMU/KVM dans les tests automatisés). Le matériel réel (NVIDIA, AMD, Intel) et le démarrage sécurisé n'ont pas encore été testés ; Kalango Remote n'a pas été testé entre deux ordinateurs physiques. Cette version ne démarre pas avec Secure Boot activé : désactivez-le dans les réglages de l’ordinateur (UEFI) avant de démarrer depuis la clé USB."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Using Kalango Remote opens access to another person or machine: do it only with people you know and approve each request.",
             "d1 is a small local model that helps the person decide; it can be wrong. That is why automatic approval is off by default and limited to a few reversible actions.",
             "Kalango Remote: privacy mode, two-step verification and recording were not tested between two physical computers nor in a real (non-nested) niri session; Mosh was not tested; the lock-screen path under the cover is only covered by code, not by a test.",
-            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel)."
+            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel). Cette version ne démarre pas avec Secure Boot activé : désactivez-le dans les réglages de l’ordinateur (UEFI) avant de démarrer depuis la clé USB."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Testé",
-            "text": "Machines virtuelles (QEMU/KVM). Matériel réel et démarrage sécurisé pas encore."
+            "text": "Machines virtuelles (QEMU/KVM). Matériel réel et démarrage sécurisé pas encore. Cette version ne démarre pas avec Secure Boot activé : désactivez-le dans les réglages de l’ordinateur (UEFI) avant de démarrer depuis la clé USB."
           }
         ]
       },

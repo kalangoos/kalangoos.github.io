@@ -152,7 +152,7 @@
             },
             {
               "title": "O que foi testado",
-              "text": "Máquinas virtuais (QEMU/KVM nos testes automáticos). Hardware real (NVIDIA, AMD, Intel) e Secure Boot ainda não foram testados; o Kalango Remote não foi testado entre dois computadores físicos."
+              "text": "Máquinas virtuais (QEMU/KVM nos testes automáticos). Hardware real (NVIDIA, AMD, Intel) e Secure Boot ainda não foram testados; o Kalango Remote não foi testado entre dois computadores físicos. Esta versão não inicia com o Secure Boot ligado: desligue-o nas configurações do computador (UEFI) antes de iniciar pelo pendrive."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Ao usar o Kalango Remote, você abre acesso a outra pessoa ou máquina: faça isso só com quem você conhece e aprovando cada pedido.",
             "O d1 é um modelo local pequeno que ajuda a pessoa a decidir; pode errar. Por isso a aprovação automática vem desligada e é limitada a poucas ações reversíveis.",
             "Kalango Remote: o modo privacidade, a verificação em duas etapas e a gravação não foram testados entre dois computadores físicos nem numa sessão real (não aninhada) do niri; o Mosh não foi testado; o caminho da tela de bloqueio sob a cobertura só é coberto por código, não por teste.",
-            "Secure Boot e TPM não foram testados, e o hardware real (NVIDIA, AMD, Intel) também não."
+            "Secure Boot e TPM não foram testados, e o hardware real (NVIDIA, AMD, Intel) também não. Esta versão não inicia com o Secure Boot ligado: desligue-o nas configurações do computador (UEFI) antes de iniciar pelo pendrive."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Testado",
-            "text": "Máquinas virtuais (QEMU/KVM). Hardware real e Secure Boot ainda não."
+            "text": "Máquinas virtuais (QEMU/KVM). Hardware real e Secure Boot ainda não. Esta versão não inicia com o Secure Boot ligado: desligue-o nas configurações do computador (UEFI) antes de iniciar pelo pendrive."
           }
         ]
       },
