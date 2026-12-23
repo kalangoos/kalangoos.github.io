@@ -152,7 +152,7 @@
             },
             {
               "title": "Qué se probó",
-              "text": "Máquinas virtuales (QEMU/KVM en las pruebas automatizadas). El hardware real (NVIDIA, AMD, Intel) y Secure Boot aún no fueron probados; Kalango Remote no fue probado entre dos computadoras físicas."
+              "text": "Máquinas virtuales (QEMU/KVM en las pruebas automatizadas). El hardware real (NVIDIA, AMD, Intel) y Secure Boot aún no fueron probados; Kalango Remote no fue probado entre dos computadoras físicas. Esta versión no arranca con Secure Boot activado: desactívelo en la configuración del equipo (UEFI) antes de arrancar desde la memoria USB."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Using Kalango Remote opens access to another person or machine: do it only with people you know and approve each request.",
             "d1 is a small local model that helps the person decide; it can be wrong. That is why automatic approval is off by default and limited to a few reversible actions.",
             "Kalango Remote: privacy mode, two-step verification and recording were not tested between two physical computers nor in a real (non-nested) niri session; Mosh was not tested; the lock-screen path under the cover is only covered by code, not by a test.",
-            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel)."
+            "Secure Boot and TPM were not tested, and neither was real hardware (NVIDIA, AMD, Intel). Esta versión no arranca con Secure Boot activado: desactívelo en la configuración del equipo (UEFI) antes de arrancar desde la memoria USB."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Tested",
-            "text": "Máquinas virtuales (QEMU/KVM). Hardware real y arranque seguro aún no."
+            "text": "Máquinas virtuales (QEMU/KVM). Hardware real y arranque seguro aún no. Esta versión no arranca con Secure Boot activado: desactívelo en la configuración del equipo (UEFI) antes de arrancar desde la memoria USB."
           }
         ]
       },

@@ -152,7 +152,7 @@
             },
             {
               "title": "Cosa è stato testato",
-              "text": "Macchine virtuali (QEMU/KVM nei test automatizzati). L'hardware reale (NVIDIA, AMD, Intel) e il Secure Boot non sono stati ancora testati; Kalango Remote non è stato testato tra due computer fisici."
+              "text": "Macchine virtuali (QEMU/KVM nei test automatizzati). L'hardware reale (NVIDIA, AMD, Intel) e il Secure Boot non sono stati ancora testati; Kalango Remote non è stato testato tra due computer fisici. Questa versione non si avvia con Secure Boot attivo: disattivatelo nelle impostazioni del computer (UEFI) prima di avviare dalla chiavetta USB."
             }
           ]
         },
@@ -238,7 +238,7 @@
             "Utilizzando Kalango Remote si apre l'accesso ad un'altra persona o macchina: fallo solo con le persone che conosci e approva ogni richiesta.",
             "d1 è un piccolo modello locale che aiuta la persona a decidere; può essere sbagliato. Ecco perché l'approvazione automatica è disattivata per impostazione predefinita e limitata a poche azioni reversibili.",
             "Kalango Remote: la modalità privacy, la verifica in due passaggi e la registrazione non sono state testate tra due computer fisici né in una sessione reale (non annidata) niri; Mosh non è stato testato; il percorso della schermata di blocco sotto la copertura è coperto solo dal codice, non da un test.",
-            "Secure Boot e TPM non sono stati testati, così come l'hardware reale (NVIDIA, AMD, Intel)."
+            "Secure Boot e TPM non sono stati testati, così come l'hardware reale (NVIDIA, AMD, Intel). Questa versione non si avvia con Secure Boot attivo: disattivatelo nelle impostazioni del computer (UEFI) prima di avviare dalla chiavetta USB."
           ]
         },
         {
@@ -1168,7 +1168,7 @@
           },
           {
             "title": "Testato",
-            "text": "Macchine virtuali (QEMU/KVM). Hardware reale e avvio sicuro non ancora."
+            "text": "Macchine virtuali (QEMU/KVM). Hardware reale e avvio sicuro non ancora. Questa versione non si avvia con Secure Boot attivo: disattivatelo nelle impostazioni del computer (UEFI) prima di avviare dalla chiavetta USB."
           }
         ]
       },
