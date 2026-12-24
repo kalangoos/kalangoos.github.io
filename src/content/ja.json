@@ -46,10 +46,10 @@
         {
           "kind": "notice",
           "tone": "info",
-          "text": "ファイルの場所: バージョン 0.1.0 は GitHub で公開されており、ISO、バイナリ、SHA256SUMS、およびビルド来歴証明書は v0.1.0 リリースに添付されています。",
+          "text": "ファイルの場所: バージョン 0.1.3 は GitHub で公開されており、ISO、バイナリ、SHA256SUMS、およびビルド来歴証明書は v0.1.3 リリースに添付されています。",
           "link": {
-            "label": "リリースページ v0.1.0",
-            "href": "https://github.com/kalangoos/kalangoos/releases/tag/v0.1.0"
+            "label": "リリースページ v0.1.3",
+            "href": "https://github.com/kalangoos/kalangoos/releases/tag/v0.1.3"
           }
         },
         {
@@ -57,7 +57,7 @@
           "title": "ダウンロードするもの",
           "items": [
             {
-              "title": "kalangoos-0.1.0-amd64.iso",
+              "title": "kalangoos-0.1.3-amd64.iso",
               "badge": "インストールするには",
               "text": "ISO: インストーラーとのライブ セッション。 x86_64、UEFI (UEFI による CI テスト)。 AI モデルは搭載されていません。"
             },
@@ -67,7 +67,7 @@
               "text": "ISO の SHA-256 チェックサム。以下の確認方法をご覧ください。"
             },
             {
-              "title": "kalangoos-0.1.0-linux-x86_64.tar.gz",
+              "title": "kalangoos-0.1.3-linux-x86_64.tar.gz",
               "badge": "バイナリ",
               "text": "コンパイルされたプログラム (シェル、カランゴッド、エージェント、承認、ログイン、およびインストーラー)。インストーラーではありません。独自のセッションを組み立てる人向けです。"
             },
@@ -90,7 +90,7 @@
             {
               "title": "オリジンを確認します (オプション、GitHub CLI が必要です)",
               "text": "各リリースには、ファイルがリポジトリの CI パイプラインから取得されたものであることを示すビルド来歴証明書が含まれています。コードがレビューされたことを証明するものではなく、ISO はまだ署名されていません。",
-              "code": "gh attestation verify kalangoos-0.1.0-amd64.iso --repo kalangoos/kalangoos"
+              "code": "gh attestation verify kalangoos-0.1.3-amd64.iso --repo kalangoos/kalangoos"
             }
           ]
         },
@@ -101,7 +101,7 @@
             {
               "title": "リポジトリ スクリプトを使用する (最も単純な)",
               "text": "qemu-system-x86 と ovmf がインストールされており、root はありません。スクリプトは空の 40 GB 仮想ディスクを作成し (DISCO=、MEM=、CPUS=、RES= で調整)、UEFI ファームウェアで ISO を起動し、インストーラーとのライブ セッションを開きます。ライブアカウントkalangoにはパスワードがありません。インストール後、引数なしで imagem/rodar-iso.sh を実行すると、最初にインストールされたディスクが起動します。",
-              "code": "git clone https://github.com/kalangoos/kalangoos && cd kalangoos\nKALANGO_ISO=/path/kalangoos-0.1.0-amd64.iso imagem/rodar-iso.sh novo"
+              "code": "git clone https://github.com/kalangoos/kalangoos && cd kalangoos\nKALANGO_ISO=/path/kalangoos-0.1.3-amd64.iso imagem/rodar-iso.sh novo"
             },
             {
               "title": "または、スクリプトを使用しない場合: 40 GB の仮想ディスクを作成します。",
@@ -111,7 +111,7 @@
             {
               "title": "8 GB のメモリと 6 つの CPU で ISO を起動します",
               "text": "空のディスクは ISO に転送されます。インストール後、ディスクによってシステムが起動します。 /dev/kvm がないと VM が遅くなります。",
-              "code": "qemu-system-x86_64 -enable-kvm -cpu host -machine q35 -m 8192 -smp 6 \\\n  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \\\n  -drive if=pflash,format=raw,file=uefi-vars.fd \\\n  -drive file=kalangoos-0.1.0-amd64.iso,media=cdrom,readonly=on,if=none,id=cd -device ide-cd,drive=cd,bootindex=1 \\\n  -drive file=kalango.qcow2,format=qcow2,if=none,id=disco -device virtio-blk-pci,drive=disco,bootindex=0 \\\n  -device virtio-vga-gl,xres=1920,yres=1080 -display sdl,gl=on \\\n  -device virtio-keyboard-pci -device virtio-tablet-pci -nic user,model=virtio-net-pci"
+              "code": "qemu-system-x86_64 -enable-kvm -cpu host -machine q35 -m 8192 -smp 6 \\\n  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \\\n  -drive if=pflash,format=raw,file=uefi-vars.fd \\\n  -drive file=kalangoos-0.1.3-amd64.iso,media=cdrom,readonly=on,if=none,id=cd -device ide-cd,drive=cd,bootindex=1 \\\n  -drive file=kalango.qcow2,format=qcow2,if=none,id=disco -device virtio-blk-pci,drive=disco,bootindex=0 \\\n  -device virtio-vga-gl,xres=1920,yres=1080 -display sdl,gl=on \\\n  -device virtio-keyboard-pci -device virtio-tablet-pci -nic user,model=virtio-net-pci"
             }
           ]
         },
@@ -122,7 +122,7 @@
             {
               "title": "ISO を USB スティックに書き込みます",
               "text": "/dev/sdX を USB スティックに置き換えます。 lsblk で確認してください。間違ったディスクを選択するとデータが消去されます。",
-              "code": "lsblk\nsudo dd if=kalangoos-0.1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync"
+              "code": "lsblk\nsudo dd if=kalangoos-0.1.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync"
             },
             {
               "title": "UEFI モードで USB スティックから起動します",
@@ -171,8 +171,8 @@
               "text": "コードに取り組みたい人のために、開発セッションを実行します。"
             },
             {
-              "label": "0.1.0 リリースノート",
-              "href": "@notes",
+              "label": "0.1.3 リリースノート",
+              "href": "https://github.com/kalangoos/kalangoos/blob/main/docs/NOTAS-0.1.3.md",
               "text": "何が入り、何が残されたのか。"
             }
           ]
@@ -333,7 +333,7 @@
         {
           "kind": "notice",
           "tone": "info",
-          "text": "0.1.0 の内容については、リリース ノートをお読みください。次にロードマップ (ROADMAP.md) を作成します。 PLANO.md などの古い計画ドキュメントは、詳細が古くなっている可能性があります。"
+          "text": "0.1.3 の内容については、リリース ノートをお読みください。次にロードマップ (ROADMAP.md) を作成します。 PLANO.md などの古い計画ドキュメントは、詳細が古くなっている可能性があります。"
         },
         {
           "kind": "links",
@@ -350,8 +350,8 @@
               "text": "次のステップ、フェーズ、バージョン。日付はありません。"
             },
             {
-              "label": "0.1.0 リリースノート",
-              "href": "@notes",
+              "label": "0.1.3 リリースノート",
+              "href": "https://github.com/kalangoos/kalangoos/blob/main/docs/NOTAS-0.1.3.md",
               "text": "プレビューに含まれたものと除外されたもの。"
             },
             {
@@ -362,7 +362,7 @@
             {
               "label": "CHANGELOG",
               "href": "https://github.com/kalangoos/kalangoos/blob/main/CHANGELOG.md",
-              "text": "0.1.0 の変更ごとにプル リクエスト番号 (ポルトガル語) が付きます。"
+              "text": "0.1.3 の変更ごとにプル リクエスト番号 (ポルトガル語) が付きます。"
             },
             {
               "label": "計画された統合 (ROADMAP.md)",
@@ -858,7 +858,7 @@
   },
   "landing": {
     "announce": {
-      "text": "KalangoOS 0.1.0 · テクニカルプレビューがリリースされました",
+      "text": "KalangoOS 0.1.3 · テクニカルプレビューがリリースされました",
       "link": "リリースノートを読む"
     },
     "nav": {
@@ -895,7 +895,7 @@
     },
     "hero": {
       "logoAlt": "KalangoOS",
-      "version": "v0.1.0 · テクニカルプレビュー · x86_64 · UEFI",
+      "version": "v0.1.3 · テクニカルプレビュー · x86_64 · UEFI",
       "title": "AI エージェントが協力する Linux",
       "lead": "Linux ディストリビューションでは、エージェントが平易な言語でリクエストを理解し、システムとそのアプリを操作します。モデルはコンピューター上で実行され、危険なことが起こる前に承認され、元に戻すタイムラインが表示されます。",
       "download": "0.1をダウンロード",
@@ -1123,10 +1123,10 @@
     "download": {
       "eyebrow": "ダウンロード",
       "title": "ダウンロード KalangoOS 0.1",
-      "lead": "インストール可能な ISO、バイナリ、チェックサムは、ビルド来歴証明書付きで、GitHub の v0.1.0 リリースにあります。",
+      "lead": "インストール可能な ISO、バイナリ、チェックサムは、ビルド来歴証明書付きで、GitHub の v0.1.3 リリースにあります。",
       "edition": {
-        "label": "テクニカルプレビュー · 0.1.0",
-        "title": "KalangoOS 0.1.0",
+        "label": "テクニカルプレビュー · 0.1.3",
+        "title": "KalangoOS 0.1.3",
         "text": "インストーラーとのライブセッション。 x86_64、UEFI。 AI モデルは後でダウンロードされます。",
         "iso": "ISOをダウンロードする",
         "sums": "SHA-256",
@@ -1134,7 +1134,7 @@
         "filesLabel": "リリースファイル",
         "files": [
           {
-            "name": "kalangoos-0.1.0-amd64.iso",
+            "name": "kalangoos-0.1.3-amd64.iso",
             "badge": "インストールするには",
             "tone": "accent"
           },
@@ -1144,7 +1144,7 @@
             "tone": "cream"
           },
           {
-            "name": "kalangoos-0.1.0-linux-x86_64.tar.gz",
+            "name": "kalangoos-0.1.3-linux-x86_64.tar.gz",
             "badge": "バイナリ",
             "tone": "gold"
           },
@@ -1182,11 +1182,11 @@
         },
         {
           "title": "VM で試してみる",
-          "code": "git clone https://github.com/kalangoos/kalangoos\ncd kalangoos\nKALANGO_ISO=…/kalangoos-0.1.0-amd64.iso \\\n  imagem/rodar-iso.sh novo"
+          "code": "git clone https://github.com/kalangoos/kalangoos\ncd kalangoos\nKALANGO_ISO=…/kalangoos-0.1.3-amd64.iso \\\n  imagem/rodar-iso.sh novo"
         },
         {
           "title": "それを書いてUEFIで起動します",
-          "code": "sudo dd if=kalangoos-0.1.0-amd64.iso \\\n  of=/dev/sdX bs=4M status=progress conv=fsync"
+          "code": "sudo dd if=kalangoos-0.1.3-amd64.iso \\\n  of=/dev/sdX bs=4M status=progress conv=fsync"
         }
       ],
       "warn": "テクニカル プレビュー 0.x: 仮想マシン (UEFI) でのみテストされています。 VM または重要なデータのないコンピューターで使用します。",
@@ -1194,21 +1194,21 @@
     },
     "notes": {
       "eyebrow": "リリースノート",
-      "title": "0.1.0の内容",
+      "title": "0.1.3の内容",
       "items": [
         "インストール可能な x86_64 ISO、UEFI、実行ごとに VM でテスト",
-        "エージェント、kalangod、デスクトップの最初のバージョン",
-        "niri の Rust と GTK4 のシェル、システム アプリ付き",
+        "Mind、VirtualDesk、Fluxos を ISO に収録",
+        "9 言語のインターフェース",
         "SHA256SUMS と出所証明書の構築"
       ],
-      "limits": "既知の制限: 実際のハードウェアはテストされていない、モデルは個別にダウンロードされる、システムはポルトガル語のみ。",
+      "limits": "既知の制限: 実際のハードウェアでは未テスト、モデルは別途ダウンロード、Secure Boot が有効だと起動しません。",
       "more": "メモ全文を読む"
     },
     "roadmap": {
       "eyebrow": "ロードマップ",
       "items": [
         {
-          "v": "0.1.0",
+          "v": "0.1.3",
           "title": "テクニカルプレビュー",
           "status": "リリースされました",
           "done": true
@@ -1227,7 +1227,7 @@
         },
         {
           "v": "後で",
-          "title": "ハイブリッド モードと英語のシステム",
+          "title": "ハイブリッド モード",
           "status": "ロードマップ上",
           "done": false
         }
