@@ -29,8 +29,9 @@ export const CLIPS: Record<'tour' | 'agentes' | 'aprovar' | 'privacidade' | 'des
 export const LINKS = {
   org: 'https://github.com/kalangoos',
   repo: 'https://github.com/kalangoos/kalangoos',
-  release: 'https://github.com/kalangoos/kalangoos/releases/tag/v0.1.0',
+  release: 'https://github.com/kalangoos/kalangoos/releases/tag/v0.1.3',
   releases: 'https://github.com/kalangoos/kalangoos/releases',
+  notes: 'https://github.com/kalangoos/kalangoos/blob/main/docs/NOTAS-0.1.3.md',
   roadmap: 'https://github.com/kalangoos/kalangoos/blob/main/ROADMAP.md',
   members: '/membros/',
   discord: 'https://discord.gg/Yvu762kNr',

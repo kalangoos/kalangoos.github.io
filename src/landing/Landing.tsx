@@ -529,7 +529,7 @@ function Download() {
 /* ------------------------------------------------------------------ notes + roadmap */
 
 function Notes() {
-  const { t, lang } = useSite();
+  const { t } = useSite();
   const N = t.landing.notes;
   const R = t.landing.roadmap;
   return (
@@ -547,7 +547,7 @@ function Notes() {
             ))}
           </ul>
           <p className="lv-muted lv-notes__limits lv-r" style={idx(7)}>{N.limits}</p>
-          <a className="lv-more lv-r" style={idx(8, { ['--tone' as string]: 'var(--coral)' })} href={pathOf(lang, 'notes')}>
+          <a className="lv-more lv-r" style={idx(8, { ['--tone' as string]: 'var(--coral)' })} href={LINKS.notes}>
             {N.more} <Icon name="chev" className="icon lv-more__arrow" />
           </a>
         </div>
@@ -731,11 +731,11 @@ function Footer() {
 
 /** The skip link, the announcement and the menu: the top of every public page. */
 export function SiteHeader() {
-  const { t, lang } = useSite();
+  const { t } = useSite();
   return (
     <>
       <a className="skip" href="#main">{t.a11y.skip}</a>
-      <a className="lv-announce" href={pathOf(lang, 'notes')}>
+      <a className="lv-announce" href={LINKS.notes}>
         <span>{t.landing.announce.text}</span>
         <span aria-hidden="true">·</span>
         <span className="lv-announce__link">

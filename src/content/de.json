@@ -46,10 +46,10 @@
         {
           "kind": "notice",
           "tone": "info",
-          "text": "Wo die Dateien sind: Version 0.1.0 wurde am GitHub veröffentlicht, und das ISO, die Binärdateien, SHA256SUMS und die Erklärungen zur Build-Herkunft sind an der Version-0.1.0-Veröffentlichung angehängt.",
+          "text": "Wo die Dateien sind: Version 0.1.3 wurde am GitHub veröffentlicht, und das ISO, die Binärdateien, SHA256SUMS und die Erklärungen zur Build-Herkunft sind an der Version-0.1.3-Veröffentlichung angehängt.",
           "link": {
-            "label": "Release-Seite v0.1.0",
-            "href": "https://github.com/kalangoos/kalangoos/releases/tag/v0.1.0"
+            "label": "Release-Seite v0.1.3",
+            "href": "https://github.com/kalangoos/kalangoos/releases/tag/v0.1.3"
           }
         },
         {
@@ -57,7 +57,7 @@
           "title": "Was herunterladen",
           "items": [
             {
-              "title": "kalangoos-0.1.0-amd64.iso",
+              "title": "kalangoos-0.1.3-amd64.iso",
               "badge": "Installieren",
               "text": "Die ISO: eine Live-Sitzung mit dem Installer. x86_64, UEFI (CI-Tests mit UEFI). Sie enthält kein KI-Modell."
             },
@@ -67,7 +67,7 @@
               "text": "Die ISO-Prüfsumme SHA-256. Sieh unten, wie man sie überprüft."
             },
             {
-              "title": "kalangoos-0.1.0-linux-x86_64.tar.gz",
+              "title": "kalangoos-0.1.3-linux-x86_64.tar.gz",
               "badge": "Binärdateien",
               "text": "Die kompilierten Programme (shell, kalangod, agent, approval, login und installer). Kein Installer: Es ist für Leute, die ihre eigene Sitzung zusammenstellen."
             },
@@ -90,7 +90,7 @@
             {
               "title": "Überprüfen Sie die Herkunft (optional, benötigt die GitHub CLI)",
               "text": "Jede Version trägt eine Build-Herkunftszertifizierung, die zeigt, dass die Datei aus der CI-Pipeline des Repositorys stammt. Sie beweist nicht, dass der Code überprüft wurde, und das ISO ist noch nicht signiert.",
-              "code": "gh attestation verify kalangoos-0.1.0-amd64.iso --repo kalangoos/kalangoos"
+              "code": "gh attestation verify kalangoos-0.1.3-amd64.iso --repo kalangoos/kalangoos"
             }
           ]
         },
@@ -101,7 +101,7 @@
             {
               "title": "Verwenden Sie das Repository-Skript (das einfachste)",
               "text": "Mit installiertem qemu-system-x86 und OVMF und ohne Root-Rechte. Das Skript erstellt eine leere 40-GB-virtuelle Festplatte (DISCO=, MEM=, CPUS= und RES= anpassen), startet das ISO mit UEFI Firmware und öffnet die Live-Sitzung mit dem Installer; das Live-Konto kalango hat kein Passwort. Nach der Installation bootet imagem/rodar-iso.sh ohne Argument zuerst von der installierten Festplatte.",
-              "code": "git clone https://github.com/kalangoos/kalangoos && cd kalangoos\nKALANGO_ISO=/path/kalangoos-0.1.0-amd64.iso imagem/rodar-iso.sh novo"
+              "code": "git clone https://github.com/kalangoos/kalangoos && cd kalangoos\nKALANGO_ISO=/path/kalangoos-0.1.3-amd64.iso imagem/rodar-iso.sh novo"
             },
             {
               "title": "Oder, ohne das Skript: erstelle eine 40-GB-virtuelle Festplatte",
@@ -111,7 +111,7 @@
             {
               "title": "Starte das ISO mit 8 GB Speicher und 6 CPUs",
               "text": "Die leere Disk fällt bis zum ISO; nach der Installation startet die Disk das System. Ohne /dev/kvm ist die VM langsam.",
-              "code": "qemu-system-x86_64 -enable-kvm -cpu host -machine q35 -m 8192 -smp 6 \\\n  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \\\n  -drive if=pflash,format=raw,file=uefi-vars.fd \\\n  -drive file=kalangoos-0.1.0-amd64.iso,media=cdrom,readonly=on,if=none,id=cd -device ide-cd,drive=cd,bootindex=1 \\\n  -drive file=kalango.qcow2,format=qcow2,if=none,id=disco -device virtio-blk-pci,drive=disco,bootindex=0 \\\n  -device virtio-vga-gl,xres=1920,yres=1080 -display sdl,gl=on \\\n  -device virtio-keyboard-pci -device virtio-tablet-pci -nic user,model=virtio-net-pci"
+              "code": "qemu-system-x86_64 -enable-kvm -cpu host -machine q35 -m 8192 -smp 6 \\\n  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \\\n  -drive if=pflash,format=raw,file=uefi-vars.fd \\\n  -drive file=kalangoos-0.1.3-amd64.iso,media=cdrom,readonly=on,if=none,id=cd -device ide-cd,drive=cd,bootindex=1 \\\n  -drive file=kalango.qcow2,format=qcow2,if=none,id=disco -device virtio-blk-pci,drive=disco,bootindex=0 \\\n  -device virtio-vga-gl,xres=1920,yres=1080 -display sdl,gl=on \\\n  -device virtio-keyboard-pci -device virtio-tablet-pci -nic user,model=virtio-net-pci"
             }
           ]
         },
@@ -122,7 +122,7 @@
             {
               "title": "Schreiben Sie das ISO auf einen USB-Stick",
               "text": "Ersetzen Sie /dev/sdX durch den USB-Stick. Überprüfen Sie dies mit lsblk: Wenn Sie die falsche Festplatte auswählen, werden Ihre Daten gelöscht.",
-              "code": "lsblk\nsudo dd if=kalangoos-0.1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync"
+              "code": "lsblk\nsudo dd if=kalangoos-0.1.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync"
             },
             {
               "title": "Vom USB-Stick im UEFI Modus starten",
@@ -171,8 +171,8 @@
               "text": "Führe die Entwicklungssitzung durch, für Personen, die am Code arbeiten möchten."
             },
             {
-              "label": "0.1.0 Versionshinweise",
-              "href": "@notes",
+              "label": "0.1.3 Versionshinweise",
+              "href": "https://github.com/kalangoos/kalangoos/blob/main/docs/NOTAS-0.1.3.md",
               "text": "Was hineinging und was weggelassen wurde."
             }
           ]
@@ -333,7 +333,7 @@
         {
           "kind": "notice",
           "tone": "info",
-          "text": "Für das, was in 0.1.0 enthalten war, lesen Sie die Versionshinweise; für das, was als Nächstes kommt, die Roadmap (ROADMAP.md). Ältere Planungsdokumente, wie PLANO.md, können in Details veraltet sein."
+          "text": "Für das, was in 0.1.3 enthalten war, lesen Sie die Versionshinweise; für das, was als Nächstes kommt, die Roadmap (ROADMAP.md). Ältere Planungsdokumente, wie PLANO.md, können in Details veraltet sein."
         },
         {
           "kind": "links",
@@ -350,8 +350,8 @@
               "text": "Nächste Schritte, Phasen und Versionen, ohne Daten."
             },
             {
-              "label": "0.1.0 Versionshinweise",
-              "href": "@notes",
+              "label": "0.1.3 Versionshinweise",
+              "href": "https://github.com/kalangoos/kalangoos/blob/main/docs/NOTAS-0.1.3.md",
               "text": "Was in die Vorschau aufgenommen wurde und was ausgelassen wurde."
             },
             {
@@ -362,7 +362,7 @@
             {
               "label": "ÄNDERUNGSPROTOKOLL",
               "href": "https://github.com/kalangoos/kalangoos/blob/main/CHANGELOG.md",
-              "text": "Jede 0.1.0-Änderung, mit Pull-Request-Nummern (Portugiesisch)."
+              "text": "Jede 0.1.3-Änderung, mit Pull-Request-Nummern (Portugiesisch)."
             },
             {
               "label": "Geplante Integrationen (0)",
@@ -858,7 +858,7 @@
   },
   "landing": {
     "announce": {
-      "text": "KalangoOS 0.1.0 · technische Vorschau veröffentlicht",
+      "text": "KalangoOS 0.1.3 · technische Vorschau veröffentlicht",
       "link": "Lies die Versionshinweise"
     },
     "nav": {
@@ -895,7 +895,7 @@
     },
     "hero": {
       "logoAlt": "KalangoOS",
-      "version": "v0.1.0 · TECHNISCHE VORSCHAU · x86_64 · UEFI",
+      "version": "v0.1.3 · TECHNISCHE VORSCHAU · x86_64 · UEFI",
       "title": "Das Linux, bei dem KI-Agenten mit Ihnen zusammenarbeiten",
       "lead": "Eine Linux-Distribution, bei der Agenten Anfragen in einfacher Sprache verstehen und das System sowie seine Anwendungen betreiben, wobei das Modell auf Ihrem Computer läuft, eine Genehmigung vor allem Risikobehafteten eingeholt wird und ein Zeitplan zum Rückgängig machen existiert.",
       "download": "Herunterladen 0,1",
@@ -1123,10 +1123,10 @@
     "download": {
       "eyebrow": "Herunterladen",
       "title": "Herunterladen KalangoOS 0.1",
-      "lead": "Das installierbare ISO, die Binärdateien und die Prüfsummen befinden sich auf der v0.1.0-Version auf GitHub, zusammen mit der Attestation zur Build-Herkunft.",
+      "lead": "Das installierbare ISO, die Binärdateien und die Prüfsummen befinden sich auf der v0.1.3-Version auf GitHub, zusammen mit der Attestation zur Build-Herkunft.",
       "edition": {
-        "label": "Technische Vorschau · 0.1.0",
-        "title": "KalangoOS 0.1.0",
+        "label": "Technische Vorschau · 0.1.3",
+        "title": "KalangoOS 0.1.3",
         "text": "Live-Sitzung mit dem Installer. x86_64, UEFI. Das KI-Modell wird später heruntergeladen.",
         "iso": "Lade das ISO herunter",
         "sums": "SHA-256",
@@ -1134,7 +1134,7 @@
         "filesLabel": "Dateien freigeben",
         "files": [
           {
-            "name": "kalangoos-0.1.0-amd64.iso",
+            "name": "kalangoos-0.1.3-amd64.iso",
             "badge": "Installieren",
             "tone": "accent"
           },
@@ -1144,7 +1144,7 @@
             "tone": "cream"
           },
           {
-            "name": "kalangoos-0.1.0-linux-x86_64.tar.gz",
+            "name": "kalangoos-0.1.3-linux-x86_64.tar.gz",
             "badge": "Binärdateien",
             "tone": "gold"
           },
@@ -1182,11 +1182,11 @@
         },
         {
           "title": "Versuche es in einer VM",
-          "code": "git clone https://github.com/kalangoos/kalangoos\ncd kalangoos\nKALANGO_ISO=…/kalangoos-0.1.0-amd64.iso \\\n  imagem/rodar-iso.sh novo"
+          "code": "git clone https://github.com/kalangoos/kalangoos\ncd kalangoos\nKALANGO_ISO=…/kalangoos-0.1.3-amd64.iso \\\n  imagem/rodar-iso.sh novo"
         },
         {
           "title": "Schreib es und starte in UEFI",
-          "code": "sudo dd if=kalangoos-0.1.0-amd64.iso \\\n  of=/dev/sdX bs=4M status=progress conv=fsync"
+          "code": "sudo dd if=kalangoos-0.1.3-amd64.iso \\\n  of=/dev/sdX bs=4M status=progress conv=fsync"
         }
       ],
       "warn": "Technische Vorschau 0.x: nur in virtuellen Maschinen getestet (UEFI). Verwenden Sie es in einer VM oder auf einem Computer ohne wichtige Daten.",
@@ -1194,21 +1194,21 @@
     },
     "notes": {
       "eyebrow": "Versionshinweise",
-      "title": "Was ist in 0.1.0",
+      "title": "Was ist in 0.1.3",
       "items": [
         "Installable x86_64 ISO, UEFI, tested in a VM on every run",
-        "First version of the agents, kalangod and the desktop",
-        "Shell in Rust and GTK4 on niri, with the system apps",
+        "Mind, VirtualDesk und Fluxos sind jetzt im ISO enthalten",
+        "Oberfläche in neun Sprachen",
         "SHA256SUMS and build provenance attestation"
       ],
-      "limits": "Bekannte Einschränkungen: echte Hardware nicht getestet, Modell separat heruntergeladen, System nur auf Portugiesisch.",
+      "limits": "Bekannte Einschränkungen: echte Hardware nicht getestet, Modell separat heruntergeladen, startet nicht mit aktiviertem Secure Boot.",
       "more": "Lies die vollständigen Notizen"
     },
     "roadmap": {
       "eyebrow": "Fahrplan",
       "items": [
         {
-          "v": "0.1.0",
+          "v": "0.1.3",
           "title": "Technische Vorschau",
           "status": "Veröffentlicht",
           "done": true
@@ -1227,7 +1227,7 @@
         },
         {
           "v": "Später",
-          "title": "Hybridmodus und das System auf Englisch",
+          "title": "Hybridmodus",
           "status": "Auf dem Fahrplan",
           "done": false
         }
